@@ -1,0 +1,645 @@
+{
+  "name": "Automate Content Generator for WordPress with DeepSeek R1",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5240e65b-6f81-4251-9d57-2deff76cd129",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        64,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1q5hrLLm7l40JrDHf7OSoIB4RChZUR28btk-VX_yt4nM",
+          "mode": "list",
+          "cachedResultName": "Test CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5hrLLm7l40JrDHf7OSoIB4RChZUR28btk-VX_yt4nM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5hrLLm7l40JrDHf7OSoIB4RChZUR28btk-VX_yt4nM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "04cd9367-e551-471f-a4a5-4f175e2caff3",
+      "name": "Get Ideas",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        336,
+        512
+      ],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "twTR1eLNYEyF3yhQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3e8d2523-66aa-46fe-adcc-39dc78b9161e",
+              "name": "prompt",
+              "type": "string",
+              "value": "={{ $json.PROMPT }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "118dc9b6-6af9-4114-97ab-6f902f07f506",
+      "name": "Set your prompt",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        576,
+        512
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "title": "=ham",
+        "additionalFields": {
+          "content": "{   \"parts\": [     { \"text\": \"Generated article content here...\" }   ] }",
+          "status": "publish"
+        }
+      },
+      "id": "ce60787c-d58c-4c38-b845-57c7f1495ce7",
+      "name": "Create post on Wordpress",
+      "type": "n8n-nodes-base.wordpress",
+      "position": [
+        224,
+        864
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "wordpressApi": {
+          "id": "lDo1DKXV1KPu6gzM",
+          "name": "Wordpress account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost/wordpress/?p=15/wp-json/wp/v2/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "options": {}
+      },
+      "id": "29ccff02-fa30-4e9c-afc1-3736de143fb4",
+      "name": "Upload image",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        656,
+        864
+      ],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "lDo1DKXV1KPu6gzM",
+          "name": "Wordpress account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://localhost/wordpress/?p=15/wp-json/wp/v2/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "6be0d01e-9a60-4bb4-ac44-222448931d66",
+      "name": "Set Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        864,
+        864
+      ],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "lDo1DKXV1KPu6gzM",
+          "name": "Wordpress account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1q5hrLLm7l40JrDHf7OSoIB4RChZUR28btk-VX_yt4nM",
+          "mode": "list",
+          "cachedResultName": "Test CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5hrLLm7l40JrDHf7OSoIB4RChZUR28btk-VX_yt4nM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5hrLLm7l40JrDHf7OSoIB4RChZUR28btk-VX_yt4nM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "96e7da7b-36b3-48f5-997a-6a45587912f9",
+      "name": "Update Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1056,
+        864
+      ],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "twTR1eLNYEyF3yhQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Target\nThis workflow is designed to automatically generate seo-friendly content for wordpress through DeepSeek R1 by giving input ideas on how to structure the article. A cover image is also generated and uploaded with OpenAI DALL-E 3. This flow is designed to be executed automatically (ad \"On a schedule\" node) and thus have a complete editorial plan.\n\nThis process is useful for blog managers who want to automate content creation and publishing.\n\n## Preliminary step\nCreate a google sheet with the following columns:\n- Date\n- Prompt\n- Title\n- Post ID\n\nFill in only the \"Prompt\" column with basic ideas that DeepSeek will work on to generate the content.",
+        "height": 380,
+        "width": 800,
+        "color": 3
+      },
+      "id": "f8c688ea-877c-43a4-9641-4a655d51bce2",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -16
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Connect with your Google Sheet. This node select only rows for which no content has been generated yet in WordPress",
+        "height": 260
+      },
+      "id": "5918429d-a77a-4375-89c2-5582e6b285bc",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        272,
+        400
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "=deepseek-reasoner"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an SEO expert, write an article based on this topic:\n{{ $json.prompt }}\n\nInstructions:\n- In the introduction, introduce the topic that will be explored in the rest of the text\n- The introduction should be about 120 words\n- The conclusions should be about 120 words\n- Use the conclusions to summarize everything said in the article and offer a conclusion to the reader\n- Write a maximum of 4-5 chapters and argue them.\n- The chapters should follow a logical flow and not repeat the same concepts.\n- The chapters should be related to each other and not isolated blocks of text. The text should flow and follow a linear logic.\n- Do not start chapters with \"Chapter 1\", \"Chapter 2\", \"Chapter 3\" ... write only the chapter title\n- For the text, use HTML for formatting, but limit yourself to bold, italics, paragraphs and lists.\n- Don't put the output in ```html but only text\n- Don't use markdown for formatting.\n- Go deeper into the topic you're talking about, don't just throw superficial information there\n- In output I want only the HTML format"
+            }
+          ]
+        },
+        "options": {
+          "maxTokens": 2048
+        }
+      },
+      "id": "9e3a028b-381c-4524-9cf8-9210d7c48a61",
+      "name": "Generate article with DeepSeek",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        1584,
+        640
+      ],
+      "typeVersion": 1.8,
+      "credentials": {
+        "openAiApi": {
+          "id": "pCZ7MaqVrr0SoJXX",
+          "name": "OpenAi account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "=deepseek-reasoner"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an SEO Copywriter and you need to think of a title of maximum 60 characters for the following article:\n{{ $json.message.content }}\n\nInstructions:\n- Use keywords contained in the article\n- Do not use any HTML characters\n- Output only the string containing the title.\n- Do not use quotation marks. The only special characters allowed are \":\" and \",\""
+            }
+          ]
+        },
+        "options": {
+          "maxTokens": 2048
+        }
+      },
+      "id": "6818ea97-d8b7-42c1-9e33-a1ba7a8ac006",
+      "name": "Generate title with DeepSeek",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        2128,
+        752
+      ],
+      "typeVersion": 1.8,
+      "credentials": {
+        "openAiApi": {
+          "id": "TBI8xN3jgtJs2iqU",
+          "name": "OpenAi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Add your DeepSeek API credential. If you want you can change the model with \"deepseek-chat\"",
+        "height": 260,
+        "width": 260
+      },
+      "id": "a1fe4922-0039-45f6-94be-ba734919eb32",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        752,
+        416
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Add your WordPress API credential\n",
+        "height": 260,
+        "width": 160
+      },
+      "id": "844814e6-71d8-4939-b40b-5df8e882cec3",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        208,
+        768
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "prompt": "=Generate a real photographic image used as a cover for a blog post:\n\nImage prompt:\n{{ $('Generate title with DeepSeek').item.json.message.content }}, photography, realistic, sigma 85mm f/1.4",
+        "options": {
+          "size": "1792x1024",
+          "style": "natural"
+        }
+      },
+      "id": "f004a797-b90f-40a5-a9f7-9e65bd042b1d",
+      "name": "Generate Image with DALL-E",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        1648,
+        848
+      ],
+      "typeVersion": 1.8,
+      "credentials": {
+        "openAiApi": {
+          "id": "TBI8xN3jgtJs2iqU",
+          "name": "OpenAi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Add your OpenAI API credential\n",
+        "height": 260,
+        "width": 160
+      },
+      "id": "9b907c9a-e900-456d-b15f-642eb1763ce3",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        768
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Upload the image on your WordPress via APIs\n",
+        "height": 260,
+        "width": 180
+      },
+      "id": "31c90084-6f90-482b-929a-a119138e9ac3",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        608,
+        768
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Set the uploaded image with the newly created article\n",
+        "height": 260,
+        "width": 180
+      },
+      "id": "98f1ba92-636e-4b04-b88d-e0573f833ffe",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        816,
+        768
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an SEO expert, write an article based on this topic:\n{{ $json.prompt }}\n\nInstructions:\n- In the introduction, introduce the topic that will be explored in the rest of the text\n- The introduction should be about 120 words\n- The conclusions should be about 120 words\n- Use the conclusions to summarize everything said in the article and offer a conclusion to the reader\n- Write a maximum of 4-5 chapters and argue them.\n- The chapters should follow a logical flow and not repeat the same concepts.\n- The chapters should be related to each other and not isolated blocks of text. The text should flow and follow a linear logic.\n- Do not start chapters with \"Chapter 1\", \"Chapter 2\", \"Chapter 3\" ... write only the chapter title\n- For the text, use HTML for formatting, but limit yourself to bold, italics, paragraphs and lists.\n- Don't put the output in ```html but only text\n- Don't use markdown for formatting.\n- Go deeper into the topic you're talking about, don't just throw superficial information there\n- In output I want only the HTML format"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        768,
+        512
+      ],
+      "id": "fce903aa-c536-474f-aedb-dcd5e9c9c02e",
+      "name": "GENERATE ARTICLE WITH GEMINI",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PqKNajb29pGT2rRj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-preview-05-20",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-preview-05-20"
+        },
+        "messages": {
+          "values": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        512
+      ],
+      "id": "1c727119-030a-434b-b897-49441132ae1a",
+      "name": "GENERATE TITLE WITH GEMINI",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PqKNajb29pGT2rRj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash-exp-image-generation",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash-exp-image-generation"
+        },
+        "prompt": "=",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        432,
+        864
+      ],
+      "id": "3c0f5463-e326-4d5a-ae91-471e2f815aaf",
+      "name": "Generate an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PqKNajb29pGT2rRj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "height": 224,
+        "width": 304
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1120,
+        416
+      ],
+      "typeVersion": 1,
+      "id": "eddd6107-8c95-4694-a334-fdde92bad042",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "postId": "lDo1DKXV1KPu6gzM",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wordpress",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        864
+      ],
+      "id": "8174ffad-16ce-4713-b77c-d48996bc508f",
+      "name": "Get a post",
+      "credentials": {
+        "wordpressApi": {
+          "id": "lDo1DKXV1KPu6gzM",
+          "name": "Wordpress account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get Ideas": {
+      "main": [
+        [
+          {
+            "node": "Set your prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Image": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload image": {
+      "main": [
+        [
+          {
+            "node": "Set Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set your prompt": {
+      "main": [
+        [
+          {
+            "node": "GENERATE ARTICLE WITH GEMINI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create post on Wordpress": {
+      "main": [
+        [
+          {
+            "node": "Generate an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image with DALL-E": {
+      "main": [
+        []
+      ]
+    },
+    "Generate title with DeepSeek": {
+      "main": [
+        []
+      ]
+    },
+    "Generate article with DeepSeek": {
+      "main": [
+        [
+          {
+            "node": "Generate title with DeepSeek",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GENERATE ARTICLE WITH GEMINI": {
+      "main": [
+        [
+          {
+            "node": "GENERATE TITLE WITH GEMINI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GENERATE TITLE WITH GEMINI": {
+      "main": [
+        [
+          {
+            "node": "Create post on Wordpress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Upload image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sheet": {
+      "main": [
+        [
+          {
+            "node": "Get a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5d07fd1f-e8fa-470c-b972-57d2907d7c17",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b92016e784d54a59becab4f224b0966c00b624b33ef9dc4049e0f7cab679b764"
+  },
+  "id": "jsmwKPOkuITCX5ip",
+  "tags": []
+}
+
